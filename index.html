@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Cineverse Final</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            padding: 20px;
+        }
+        textarea {
+            width: 100%;
+            height: 100px;
+            background-color: #222;
+            color: #fff;
+            border: 1px solid #444;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            resize: none;
+            font-size: 16px;
+        }
+        button {
+            background-color: #007aff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .loader-container {
+            margin-top: 20px;
+            display: none;
+        }
+        .spinner {
+            border: 4px solid rgba(255,255,255,0.1);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border-left-color: #007aff;
+            animation: spin 1s linear infinite;
+            margin: 10px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .video-section {
+            margin-top: 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>AI Cineverse V2</h1>
+        <p style="color: #888;">प्रॉम्प्ट लिखिए और जादू देखिए</p>
+        
+        <textarea id="promptInput" placeholder="लिखिए आप कैसी वीडियो बनाना चाहते हैं..."></textarea>
+        <br>
+        <button id="generateBtn">Generate Video</button>
+
+        <div id="loader" class="loader-container">
+            <div class="spinner"></div>
+            <p id="loaderText">AI is creating your masterpiece... 0%</p>
+        </div>
+
+        <div id="videoSection" class="video-section">
+            <video id="videoPlayer" width="100%" controls>
+                <source id="videoSource" src="" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <script>
+        // एकदम सिंपल और साफ जावास्क्रिप्ट कोड
+        var btn = document.getElementById("generateBtn");
+        
+        if (btn) {
+            btn.onclick = function() {
+                var pInput = document.getElementById("promptInput");
+                var prompt = pInput.value.trim();
+
+                if (!prompt) {
+                    alert("Please write a prompt first!");
+                    return;
+                }
+
+                var loader = document.getElementById("loader");
+                var loaderText = document.getElementById("loaderText");
+                var videoSection = document.getElementById("videoSection");
+                var videoPlayer = document.getElementById("videoPlayer");
+                var videoSource = document.getElementById("videoSource");
+
+                videoSection.style.display = "none";
+                loader.style.display = "block";
+                
+                var progress = 0;
+                loaderText.innerText = "AI is creating your masterpiece... 0%";
+                
+                var progressInterval = setInterval(function() {
+                    if (progress < 95) {
+                        progress += 5;
+                        loaderText.innerText = "AI is creating your masterpiece... " + progress + "%";
+                    }
+                }, 200);
+
+                setTimeout(function() {
+                    clearInterval(progressInterval);
+                    loaderText.innerText = "AI is creating your masterpiece... 100%";
+
+                    setTimeout(function() {
+                        loader.style.display = "none";
+                        videoSource.src = "https://www.w3schools.com/html/mov_bbb.mp4";
+                        videoPlayer.load();
+                        videoSection.style.display = "block";
+                        videoPlayer.play();
+                    }, 500);
+
+                }, 4000);
+            };
+        }
+    </script>
+
+</body>
+</html>
